@@ -38,8 +38,9 @@ class VaultPage(ctk.CTkFrame):
         self.body = ctk.CTkFrame(self, fg_color="transparent")
         self.body.grid(row=1, column=0, sticky="nsew")
 
-        self.bind_all("<Any-KeyPress>", self._touch, add="+")
-        self.bind_all("<Motion>", self._touch, add="+")
+        root = self.winfo_toplevel()
+        root.bind_all("<Any-KeyPress>", self._touch, add="+")
+        root.bind_all("<Motion>", self._touch, add="+")
 
         self._show_gate()
         self._tick()
@@ -62,7 +63,11 @@ class VaultPage(ctk.CTkFrame):
                 pass
 
     def _touch(self, _event=None) -> None:
-        self.last_activity = time.time()
+        try:
+            if self.winfo_exists():
+                self.last_activity = time.time()
+        except tk.TclError:
+            pass
 
     def _current(self) -> dict | None:
         if self.selected_id is None:
@@ -293,8 +298,6 @@ class VaultPage(ctk.CTkFrame):
         self.after(CLIP_SECONDS * 1000, lambda: self._clear_if_unchanged(value))
 
     def _clear_if_unchanged(self, value: str) -> None:
-        # Only clear if the clipboard still holds what we copied, so we never
-        # erase something the user copied afterwards.
         try:
             if self.clipboard_get() == value:
                 self.clipboard_clear()
@@ -417,9 +420,14 @@ class VaultPage(ctk.CTkFrame):
 
     # ---------- refresh loop and auto-lock ----------
     def _tick(self) -> None:
-        if self.vault.is_unlocked:
-            if time.time() - self.last_activity > AUTO_LOCK_MINUTES * 60:
-                self._lock(f"Vault locked after {AUTO_LOCK_MINUTES} minutes of inactivity.")
-            else:
-                self._update_totp()
-        self.after(1000, self._tick)
+        try:
+            if not self.winfo_exists():
+                return
+            if self.vault.is_unlocked:
+                if time.time() - self.last_activity > AUTO_LOCK_MINUTES * 60:
+                    self._lock(f"Vault locked after {AUTO_LOCK_MINUTES} minutes of inactivity.")
+                else:
+                    self._update_totp()
+            self.after(1000, self._tick)
+        except tk.TclError:
+            return
