@@ -1,0 +1,53 @@
+/* CyberShield page styles for the WhatsApp and email guards. */
+
+.cs-badge {
+  display: inline-block;
+  margin: 2px 6px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font: 600 11px "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  vertical-align: middle;
+  cursor: help;
+}
+.cs-safe { background: #2e7d32; }
+.cs-risky { background: #c62828; }
+
+.cs-link-warn {
+  outline: 2px solid #ef6c00;
+  outline-offset: 1px;
+  background: rgba(239, 108, 0, 0.15);
+}
+
+.cs-hidden-pixel { display: none !important; }
+
+.cs-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2147483647;
+  padding: 8px 14px;
+  font: 600 13px "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  background: #c62828;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.cs-banner.cs-note { background: #ef6c00; }
+
+/* Privacy blur: chat names, message text, email subjects and sender names. */
+html.cs-blur-on #pane-side span[dir="auto"],
+html.cs-blur-on header span[dir="auto"],
+html.cs-blur-on div[data-pre-plain-text],
+html.cs-blur-on h2.hP,
+html.cs-blur-on span[email] {
+  filter: blur(6px);
+  transition: filter 0.15s;
+}
+html.cs-blur-on #pane-side span[dir="auto"]:hover,
+html.cs-blur-on header span[dir="auto"]:hover,
+html.cs-blur-on div[data-pre-plain-text]:hover,
+html.cs-blur-on h2.hP:hover,
+html.cs-blur-on span[email]:hover {
+  filter: none;
+}
