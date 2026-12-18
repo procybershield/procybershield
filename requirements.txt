@@ -1,0 +1,8 @@
+customtkinter>=5.2.2
+pystray>=0.19.5
+Pillow>=10.0.0
+psutil>=5.9.0
+argon2-cffi>=23.1.0
+cryptography>=42.0.0
+kyber-py>=1.0.0
+dilithium-py>=1.0.0
