@@ -11,8 +11,8 @@ AppPublisher={#MyAppPublisher}
 DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
-ArchitecturesAllowed=x64
-ArchitecturesInstallIn64BitMode=x64
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=admin
 OutputDir=installer_out
 OutputBaseFilename=CyberShield_Setup_x64
@@ -44,7 +44,7 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 
 [Registry]
 Root: HKCU; Subkey: "Software\Google\Chrome\NativeMessagingHosts\com.cybershield.host"; ValueType: string; ValueName: ""; ValueData: "{app}\com.cybershield.host.json"; Flags: uninsdeletekey
-Root: HKLM32; Subkey: "Software\Google\Chrome\NativeMessagingHosts\com.cybershield.host"; ValueType: string; ValueName: ""; ValueData: "{app}\com.cybershield.host.json"; Flags: uninsdeletekey
+Root: HKLM; Subkey: "Software\Google\Chrome\NativeMessagingHosts\com.cybershield.host"; ValueType: string; ValueName: ""; ValueData: "{app}\com.cybershield.host.json"; Flags: uninsdeletekey
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
@@ -52,6 +52,8 @@ Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChang
 [UninstallDelete]
 Type: files; Name: "{app}\com.cybershield.host.json"
 Type: filesandordirs; Name: "{app}\logs"
+Type: filesandordirs; Name: "{app}\extension"
+Type: filesandordirs; Name: "{app}\scripts"
 Type: dirifempty; Name: "{app}"
 
 [Code]
@@ -69,7 +71,7 @@ begin
     StringChangeEx(ExePath, '\', '\\', True);
     ManifestSrc := ExpandConstant('{app}\native_host_manifest.json');
     ManifestDst := ExpandConstant('{app}\com.cybershield.host.json');
-    if LoadStringFromFile(ManifestSrc, Content) then
+    if FileExists(ManifestSrc) and LoadStringFromFile(ManifestSrc, Content) then
     begin
       TextContent := String(Content);
       StringChangeEx(TextContent, '__EXE_PATH__', ExePath, True);
