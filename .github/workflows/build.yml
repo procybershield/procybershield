@@ -44,12 +44,12 @@ jobs:
             }
           }
           if (-not (Test-Path "native_host_manifest.json")) {
-            Write-Host "native_host_manifest.json missing - creating default template."
+            Write-Host "native_host_manifest.json missing - creating template with __EXE_PATH__ placeholder."
             @'
           {
             "name": "com.cybershield.host",
             "description": "CyberShield Native Messaging Host",
-            "path": "CyberShieldHost.exe",
+            "path": "__EXE_PATH__",
             "type": "stdio",
             "allowed_origins": [
               "chrome-extension://REPLACE_WITH_YOUR_EXTENSION_ID/"
@@ -61,15 +61,6 @@ jobs:
             New-Item -Path "src/core/__init__.py" -ItemType File -Force | Out-Null
             Write-Host "Created missing src/core/__init__.py for packaging."
           }
-
-      - name: Ensure tkinter is included in CyberShield.spec
-        shell: pwsh
-        run: |
-          $spec = Get-Content "CyberShield.spec" -Raw
-          if ($spec -notmatch "hiddenimports=.*tkinter") {
-            Write-Host "Adding tkinter / _tkinter check warning."
-          }
-          python -c "import PyInstaller.utils.hooks as h; print('customtkinter datas:', len(h.collect_data_files('customtkinter')))"
 
       - name: Build executables with PyInstaller
         shell: pwsh
