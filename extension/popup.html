@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CyberShield</title>
+  <style>
+    body {
+      width: 300px; margin: 0; padding: 14px;
+      font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px;
+      background: #1b1f27; color: #e6e9ef;
+    }
+    h1 { font-size: 16px; margin: 0 0 10px; }
+    .row { margin: 8px 0; }
+    .muted { color: #9aa3b2; font-size: 12px; }
+    .ok { color: #4caf50; }
+    .bad { color: #ef5350; }
+    .warn { color: #ffb74d; }
+    button {
+      width: 100%; margin-top: 6px; padding: 8px; border: 0; border-radius: 6px;
+      background: #3b8ed0; color: #fff; font-size: 13px; cursor: pointer;
+    }
+    button.secondary { background: #3a4150; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    #msg { min-height: 16px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>CyberShield</h1>
+
+  <div class="row" id="desktop">Checking desktop app...</div>
+  <div class="row">
+    <div class="muted">Current site</div>
+    <div id="site">--</div>
+  </div>
+  <div class="row muted" id="matches"></div>
+
+  <button id="pauseBtn" disabled>Pause blocking here</button>
+  <button id="whitelistBtn" class="secondary" disabled>Allow here system-wide</button>
+  <div class="muted" style="margin-top:6px">
+    "Allow here system-wide" adds the site to the desktop whitelist. It takes effect the next time you update the Ad Blocker list.
+  </div>
+  <div id="msg" class="muted"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
