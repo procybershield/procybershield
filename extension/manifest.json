@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "CyberShield Companion",
+  "version": "0.6.0",
+  "description": "Ad and tracker blocking, WhatsApp and email link guards, and a link to the CyberShield desktop app.",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "nativeMessaging",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CyberShield"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads",
+        "enabled": true,
+        "path": "rules_ads.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["shield_rules.js", "whatsapp_guard.js", "blur.js"],
+      "css": ["shield.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://outlook.live.com/*",
+        "https://outlook.office.com/*",
+        "https://outlook.office365.com/*"
+      ],
+      "js": ["shield_rules.js", "email_guard.js", "blur.js"],
+      "css": ["shield.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-blur": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "Toggle privacy blur on WhatsApp Web and email"
+    }
+  }
+}
