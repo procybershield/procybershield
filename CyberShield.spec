@@ -1,10 +1,10 @@
 # -*- mode: python ; coding: utf-8 -*-
 import os
-from PyInstaller.utils.hooks import collect_submodules
+from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 block_cipher = None
 
-datas = []
+datas = collect_data_files("customtkinter")
 for folder in ("extension", "scripts", "assets"):
     if os.path.isdir(folder):
         datas.append((folder, folder))
@@ -13,10 +13,12 @@ if os.path.isfile("native_host_manifest.json"):
     datas.append(("native_host_manifest.json", "."))
 
 hiddenimports = collect_submodules("src") + [
-    "PySide6.QtCore",
-    "PySide6.QtGui",
-    "PySide6.QtWidgets",
-    "PySide6.QtNetwork",
+    "tkinter",
+    "tkinter.ttk",
+    "tkinter.filedialog",
+    "tkinter.messagebox",
+    "customtkinter",
+    # "PIL._tkinter_finder",  # Uncomment if your UI displays images using Pillow (PIL)
     "cryptography",
     "psutil",
     "requests",
@@ -33,7 +35,7 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=["tkinter", "matplotlib", "numpy", "scipy", "pandas", "pytest"],
+    excludes=["matplotlib", "numpy", "scipy", "pandas", "pytest"],
     win_no_prefer_redirects=False,
     win_private_assemblies=False,
     cipher=block_cipher,
